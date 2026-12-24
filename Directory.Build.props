@@ -1,0 +1,39 @@
+<Project>
+
+  <!--
+    Settings shared by every project in the repository. Project files keep only what is
+    specific to them (target frameworks, output type, platform).
+
+    Quality gates live here so they cannot drift between projects:
+      * C# 7.3 everywhere - the house style targets .NET Framework 4.8.1 and readers who
+        do not write modern C# for a living (CONTRIBUTING.md).
+      * Warnings are errors. CONTRIBUTING.md has always required a warning-free build; this
+        makes the compiler enforce it locally, not just in CI.
+      * Deterministic builds, and ContinuousIntegrationBuild on CI so paths in PDBs are
+        normalised and a given commit produces byte-identical assemblies.
+  -->
+
+  <PropertyGroup>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- NU1603/NU1701 would make a restore of an older cached package fatal; they are not code defects. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1603;NU1701</WarningsNotAsErrors>
+
+    <Version>0.1.0</Version>
+    <Product>HeavyDiesel</Product>
+    <Authors>Tester Present Specialist Automotive Solutions</Authors>
+    <Copyright>Copyright (c) Tester Present Specialist Automotive Solutions. MIT licence.</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+
+    <!-- The .NET SDK analyzers ship with the SDK; keep them on, at the default rule set. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisMode>Default</AnalysisMode>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' Or '$(TF_BUILD)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+</Project>

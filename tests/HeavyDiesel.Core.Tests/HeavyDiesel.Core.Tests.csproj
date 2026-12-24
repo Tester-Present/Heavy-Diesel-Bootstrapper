@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Unit and conformance tests for HeavyDiesel.Core.
+
+    Where the smoke test drives the whole stack over a live, threaded simulator, these
+    tests drive each state machine directly, one frame at a time, with a manual clock.
+    They are deterministic: no sleeps, no threads, no dependence on the host scheduler,
+    so a J1939-21 "abort after T1" test takes microseconds and gives the same answer on
+    a loaded CI agent as on a laptop.
+
+    Targets net8.0 everywhere and additionally net481 on Windows, because net481 is the
+    framework the library actually ships for.
+
+        dotnet test tests/HeavyDiesel.Core.Tests -c Release
+  -->
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(OS)' == 'Windows_NT'">net8.0;net481</TargetFrameworks>
+    <RootNamespace>HeavyDiesel.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- CA1707: test method names use underscores by convention. -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\HeavyDiesel.Core\HeavyDiesel.Core.csproj" />
+  </ItemGroup>
+
+</Project>
