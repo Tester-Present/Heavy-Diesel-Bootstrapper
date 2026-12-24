@@ -1,3 +1,6 @@
+<img width="26%" height="26%" align="right" alt="image" src="https://github.com/user-attachments/assets/f2a85f22-3e5c-4e30-9e4b-2e0d1c840941" />
+
+
 # HeavyDiesel
 
 **An open RP1210 transport and SAE J1939 protocol foundation for heavy-vehicle software, in C#.**
